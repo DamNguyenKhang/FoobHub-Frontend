@@ -1152,6 +1152,7 @@ async function loadOrdersWithFilters() {
         console.log('Fetching orders with params:', params.toString());
 
         const data = await apiFetch(`/orders?${params.toString()}`, {
+        const data = await apiFetch(`/orders?${params.toString()}`, {
             method: 'GET',
         });
 

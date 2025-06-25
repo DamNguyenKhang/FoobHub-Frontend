@@ -157,8 +157,6 @@ async function loadOrders() {
         if (currentWorkSchedule && currentWorkSchedule.startTime) {
             params.append('startTime', currentWorkSchedule.startTime);
         }
-        console.log("area: ", currentWorkSchedule.area);
-        console.log("start time: ", currentWorkSchedule.startTime);
         // Fetch orders with filters
         const data = await apiFetch(`/orders/waiter/work-shift-orders?${params.toString()}`, {
             method: 'GET'
@@ -219,9 +217,7 @@ async function generateTableOptions() {
             console.log('Xử lý bàn:', table); // Debug log
             return `<option value="${table.tableNumber}">Bàn ${table.tableNumber}</option>`;
         }).join('');
-        
-        console.log('Options được tạo:', options); // Debug log
-        
+                
         // Cập nhật trực tiếp vào dropdown filter
         const finalOptions = '<option value="">Tất cả bàn</option>' + options;
         tableFilter.innerHTML = finalOptions;
@@ -231,9 +227,7 @@ async function generateTableOptions() {
             tableFilter.value = currentValue;
             console.log('Đã khôi phục giá trị:', currentValue);
         }
-        
-        console.log('Đã cập nhật dropdown filter thành công');
-        
+                
         // Trả về options cho các mục đích khác (như showCart)
         return options;
         
