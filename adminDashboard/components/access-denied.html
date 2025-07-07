@@ -165,9 +165,11 @@
             }
         }, 1000);
         
+
         // Xóa token khi truy cập trang này
         localStorage.removeItem('accessToken');
         sessionStorage.removeItem('accessToken');
+
         
         // Ngăn chặn quay lại trang trước đó
         window.history.pushState(null, null, window.location.href);
