@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -10,7 +9,9 @@
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
@@ -31,9 +32,9 @@
     <!-- Main Content -->
     <div class="main-content" id="mainContent">
         <!-- Top Bar -->
-         <div id="topbar-container"></div>
+        <div id="topbar-container"></div>
         <div class="container" id="container">
-         
+
             <div class="header">
                 <h1>Lịch Ca Làm Việc</h1>
                 <p>Quản lý ca làm việc nhà hàng</p>
@@ -65,7 +66,7 @@
             <div class="shift-times-table">
                 <table>
                     <thead>
-                        
+
                         <tr>
                             <th>Ca</th>
                             <th>Giờ bắt đầu</th>
@@ -74,10 +75,10 @@
                     </thead>
                     <tbody>
                         <tr>
-                <td>Cả Ngày</td>
-                <td>08:30</td>
-                <td>22:30</td>
-            </tr>
+                            <td>Cả Ngày</td>
+                            <td>08:30</td>
+                            <td>22:30</td>
+                        </tr>
                         <tr>
                             <td>Ca Sáng</td>
                             <td>08:30</td>
@@ -179,13 +180,13 @@
                 <div class="form-group">
                     <label for="shiftType">Ca làm việc</label>
                     <select id="shiftType" name="shiftType" required>
-    <option value="">Chọn ca...</option>
-       <option value="FULL_DAY"selected>Cả Ngày</option>
-    <option value="MORNING">Ca Sáng</option>
-    <option value="AFTERNOON">Ca Chiều</option>
-    <option value="EVENING">Ca Tối</option>
- 
-</select>
+                        <option value="">Chọn ca...</option>
+                        <option value="FULL_DAY" selected>Cả Ngày</option>
+                        <option value="MORNING">Ca Sáng</option>
+                        <option value="AFTERNOON">Ca Chiều</option>
+                        <option value="EVENING">Ca Tối</option>
+
+                    </select>
                 </div>
                 <div class="form-actions">
                     <button type="button" class="btn btn-secondary" onclick="closeModal()">Hủy</button>
@@ -209,7 +210,7 @@
     <!-- Axios -->
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <!-- Custom JS -->
-      <script src="../../js/topbar.js"></script>
+    <script src="../../js/topbar.js"></script>
     <script src="/js/fetch-api.js"></script>
     <script src="../../js/sidebar.js"></script>
     <script>
@@ -359,17 +360,17 @@
                         return shiftDate === dateStr;
                     });
 
-                 const groupedShifts = {
-    morning: dayShifts.filter(s => s.shift.toLowerCase() === 'morning'),
-    afternoon: dayShifts.filter(s => s.shift.toLowerCase() === 'afternoon'),
-    evening: dayShifts.filter(s => s.shift.toLowerCase() === 'evening'),
-    full_day: dayShifts.filter(s => s.shift.toLowerCase() === 'full_day')
-};
+                    const groupedShifts = {
+                        morning: dayShifts.filter(s => s.shift.toLowerCase() === 'morning'),
+                        afternoon: dayShifts.filter(s => s.shift.toLowerCase() === 'afternoon'),
+                        evening: dayShifts.filter(s => s.shift.toLowerCase() === 'evening'),
+                        full_day: dayShifts.filter(s => s.shift.toLowerCase() === 'full_day')
+                    };
 
-let shiftsHtml = '';
-['full_day','morning', 'afternoon', 'evening' ].forEach(shiftType => {
-    if (groupedShifts[shiftType].length > 0) {
-        shiftsHtml += `
+                    let shiftsHtml = '';
+                    ['full_day', 'morning', 'afternoon', 'evening'].forEach(shiftType => {
+                        if (groupedShifts[shiftType].length > 0) {
+                            shiftsHtml += `
             <div class="shift-group">
                 <div class="shift-header">${getShiftDisplayName(shiftType)}</div>
                 ${groupedShifts[shiftType].map(shift => `
@@ -380,8 +381,8 @@ let shiftsHtml = '';
                 `).join('')}
             </div>
         `;
-    }
-});
+                        }
+                    });
 
                     dayCell.innerHTML = `
                         <div class="day-number">${currentDay.getDate()}</div>
@@ -439,24 +440,24 @@ let shiftsHtml = '';
                 return;
             }
 
-         if (shiftDate.setHours(0, 0, 0, 0) === today.setHours(0, 0, 0, 0)) {
-    if (shiftType === 'MORNING' && (currentHours > 8 || (currentHours === 8 && currentMinutes >= 45))) {
-        showAlert('Không thể thêm ca sáng vì đã qua giờ bắt đầu (08:30).', 'Lỗi', 'error');
-        return;
-    }
-    if (shiftType === 'AFTERNOON' && (currentHours > 12 || (currentHours === 12 && currentMinutes >= 45))) {
-        showAlert('Không thể thêm ca chiều vì đã qua giờ bắt đầu (12:30).', 'Lỗi', 'error');
-        return;
-    }
-    if (shiftType === 'EVENING' && (currentHours > 17 || (currentHours === 17 && currentMinutes >= 45))) {
-        showAlert('Không thể thêm ca tối vì đã qua giờ bắt đầu (17:30).', 'Lỗi', 'error');
-        return;
-    }
-    if (shiftType === 'FULL_DAY' && (currentHours > 8 || (currentHours === 8 && currentMinutes >= 45))) {
-        showAlert('Không thể thêm ca cả ngày vì đã qua giờ bắt đầu .', 'Lỗi', 'error');
-        return;
-    }
-}
+            if (shiftDate.setHours(0, 0, 0, 0) === today.setHours(0, 0, 0, 0)) {
+                if (shiftType === 'MORNING' && (currentHours > 8 || (currentHours === 8 && currentMinutes >= 45))) {
+                    showAlert('Không thể thêm ca sáng vì đã qua giờ bắt đầu (08:30).', 'Lỗi', 'error');
+                    return;
+                }
+                if (shiftType === 'AFTERNOON' && (currentHours > 12 || (currentHours === 12 && currentMinutes >= 45))) {
+                    showAlert('Không thể thêm ca chiều vì đã qua giờ bắt đầu (12:30).', 'Lỗi', 'error');
+                    return;
+                }
+                if (shiftType === 'EVENING' && (currentHours > 17 || (currentHours === 17 && currentMinutes >= 45))) {
+                    showAlert('Không thể thêm ca tối vì đã qua giờ bắt đầu (17:30).', 'Lỗi', 'error');
+                    return;
+                }
+                if (shiftType === 'FULL_DAY' && (currentHours > 8 || (currentHours === 8 && currentMinutes >= 45))) {
+                    showAlert('Không thể thêm ca cả ngày vì đã qua giờ bắt đầu .', 'Lỗi', 'error');
+                    return;
+                }
+            }
 
             const newShifts = employeeNames.map(name => ({
                 name,
@@ -539,7 +540,7 @@ let shiftsHtml = '';
                 `Bạn có chắc muốn xóa ca làm việc của "${shiftInfo.name}" không?`,
                 'Xác nhận xóa ca',
                 () => removeShift(shiftInfo.id),
-                () => {}
+                () => { }
             );
         }
 
@@ -548,12 +549,12 @@ let shiftsHtml = '';
             return `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
         }
 
-       function formatTime(timeStr) {
-    const date = new Date(timeStr);
-    const hours = date.getUTCHours().toString().padStart(2, '0');
-    const minutes = date.getUTCMinutes().toString().padStart(2, '0');
-    return `${hours}:${minutes}`;
-}
+        function formatTime(timeStr) {
+            const date = new Date(timeStr);
+            const hours = date.getUTCHours().toString().padStart(2, '0');
+            const minutes = date.getUTCMinutes().toString().padStart(2, '0');
+            return `${hours}:${minutes}`;
+        }
 
         function getRoleDisplayName(role) {
             const roleMap = {
@@ -564,15 +565,15 @@ let shiftsHtml = '';
             return roleMap[role.toLowerCase()] || role;
         }
 
-      function getShiftDisplayName(shift) {
-    const shiftMap = {
-        'full_day': 'Cả Ngày',
-        'morning': 'Ca Sáng',
-        'afternoon': 'Ca Chiều', 
-        'evening': 'Ca Tối'
-    };
-    return shiftMap[shift.toLowerCase()] || shift;
-}
+        function getShiftDisplayName(shift) {
+            const shiftMap = {
+                'full_day': 'Cả Ngày',
+                'morning': 'Ca Sáng',
+                'afternoon': 'Ca Chiều',
+                'evening': 'Ca Tối'
+            };
+            return shiftMap[shift.toLowerCase()] || shift;
+        }
 
         async function removeShift(shiftId) {
             try {

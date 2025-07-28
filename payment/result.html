@@ -49,7 +49,8 @@
         <div id="button-container" class="mt-6"></div>
         <p id="countdown" class="text-sm text-gray-500 mt-4 hidden">Bạn sẽ được chuyển hướng sau <span id="countdown-timer">5</span> giây...</p>
     </div>
-
+    <script src="backend-url.js"></script>
+    <script src="../js/fetch-api.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async function() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -63,14 +64,15 @@
 
             // Function to determine redirect URL for countdown (role-based)
             function getRedirectUrl(status, role) {
+                console.log('role: ', role)
                 if (role == 'ROLE_CUSTOMER') {
-                    return '../home-page/html/checkout.html'; 
+                    return '../home-page/html/checkout.html'; // Redirect for QR code payment (non-customer)
                 }else if(role == "ROLE_CASHIER"){
                     return '../../cashier/index.html'
                 }else if(role == "ROLE_WAITER"){
                     return '../../waiter/index.html';
                 }
-                return '../customer/home-page.html'; // Always redirect to checkout.html for customer
+                return '../../customer/home-page.html'; // Always redirect to checkout.html for customer
             }
 
             if (orderId) {
@@ -86,7 +88,7 @@
                     };
                     console.log('Sending /payments/callback payload:', payload);
 
-                    const callbackResponse = await apiFetch('/payments/callback', {
+                    const callbackResponse = await fetch(`${BACKEND_BASE_URL}/payments/callback`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
@@ -145,7 +147,7 @@
                                 </svg>
                                 <div class="text-left">
                                     <p class="font-semibold text-yellow-700">Trạng thái không xác định</p>
-                                    <p class="text-gray-600">Trạng thái thanh toán: ${response.result.status}. Vui lòng kiểm tra lại sau.</p>
+                                    <p class="text-gray-600">TrạngA thái thanh toán: ${response.result.status}. Vui lòng kiểm tra lại sau.</p>
                                 </div>
                             </div>`;
                         buttonContainer.innerHTML = `
@@ -158,6 +160,7 @@
                         countdownTimer.textContent = countdown;
                         if (countdown <= 0) {
                             clearInterval(interval);
+                            console.log(response.result.status, userRole);
                             window.location.href = getRedirectUrl(response.result.status, userRole);
                         }
                     }, 1000);
@@ -237,7 +240,6 @@
 
                 // Assuming role is stored in sessionStorage or default to 'customer'
                 const userRole = sessionStorage.getItem('userRole') || 'customer';
-                console.log("role: ", userRole);
 
                 let countdown = 5;
                 const interval = setInterval(() => {
@@ -251,6 +253,6 @@
             }
         });
     </script>
-    <script src="../js/fetch-api.js"></script>
+    
 </body>
 </html>
