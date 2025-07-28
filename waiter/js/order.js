@@ -1939,6 +1939,5 @@ document.addEventListener('visibilitychange', function () {
         }
     }
 });
-
-
+    
 
